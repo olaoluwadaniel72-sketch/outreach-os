@@ -1,0 +1,22 @@
+{
+  "name": "outreach-os",
+  "version": "1.2.0",
+  "description": "Cloud & Local Client Acquisition OS for Instagram DM outreach",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "import-zip": "node src/cli-import.js",
+    "migrate-to-supabase": "node src/migrate-to-supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.89.0",
+    "adm-zip": "^0.5.16",
+    "cors": "^2.8.5",
+    "dotenv": "16.5.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

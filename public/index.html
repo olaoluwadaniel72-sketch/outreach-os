@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outreach OS — Client Acquisition</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Outreach OS</div>
+          <div class="brand-sub" id="modeBadge">IG DM Playbook · Checking...</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" data-view="queue">Today's Queue</button>
+        <button class="nav-btn" data-view="leads">All Leads</button>
+        <button class="nav-btn" data-view="add">Add / Import</button>
+        <button class="nav-btn" data-view="analytics">Analytics</button>
+        <button class="nav-btn" data-view="settings">Settings</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input id="operatorInput" title="Your name (tags leads & sends)" placeholder="Your name" style="width:110px;padding:6px 10px;font-size:12px;border-radius:999px;" />
+        <div class="daily-pill" id="dailyPill">0 / 15 sent today</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TODAY'S QUEUE -->
+      <section class="view active" id="view-queue">
+        <div class="section-head">
+          <div>
+            <h1>Today's Outreach Queue</h1>
+            <p class="muted">Warm up first, send unique link-free DMs, and never miss a Day 3 / 7 / 14 follow-up.</p>
+          </div>
+          <div class="sub-tabs" id="queueSubTabs">
+            <button class="sub-btn active" data-qtab="ready">Ready to Send <span class="badge" id="cnt-ready">0</span></button>
+            <button class="sub-btn" data-qtab="followups">Follow-ups Due <span class="badge amber" id="cnt-followups">0</span></button>
+            <button class="sub-btn" data-qtab="warmup">Warm-up <span class="badge" id="cnt-warmup">0</span></button>
+            <button class="sub-btn" data-qtab="new">New / Needs Draft <span class="badge" id="cnt-new">0</span></button>
+          </div>
+        </div>
+
+        <div id="queueList" class="card-grid"></div>
+      </section>
+
+      <!-- ALL LEADS -->
+      <section class="view" id="view-leads">
+        <div class="section-head">
+          <div>
+            <h1>All Leads</h1>
+            <p class="muted" id="leadsCountText">Loading leads...</p>
+          </div>
+          <div class="filters">
+            <input type="text" id="leadSearch" placeholder="Search @handle, name, niche, bio..." />
+            <select id="leadStatusFilter">
+              <option value="all">All Outreach</option>
+              <option value="new">New</option>
+              <option value="warmup">Warm-up</option>
+              <option value="ready">Ready to Send</option>
+              <option value="sent">Sent</option>
+              <option value="replied">Replied</option>
+              <option value="call_booked">Call Booked</option>
+              <option value="client">Client</option>
+              <option value="not_now">Not Now</option>
+              <option value="declined">Declined</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Type / Niche</th>
+                <th>Followers</th>
+                <th>Status</th>
+                <th>Touch</th>
+                <th>Next Follow-up</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADD / IMPORT -->
+      <section class="view" id="view-add">
+        <h1>Add &amp; Import Leads</h1>
+        <div class="two-col">
+          <!-- Manual Add -->
+          <div class="panel">
+            <h2>Add a Single Lead</h2>
+            <p class="muted small">Tip: Use the Chrome extension to capture profiles in 1 click while browsing IG.</p>
+            <form id="addLeadForm" class="form-stack">
+              <div class="form-row">
+                <label>IG Handle *
+                  <input type="text" name="handle" required placeholder="@handle or instagram.com/..." />
+                </label>
+                <label>Display Name
+                  <input type="text" name="display_name" placeholder="Bobby Smith" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Account Type
+                  <select name="account_type">
+                    <option value="podcast">Podcast</option>
+                    <option value="personal_brand">Personal Brand / Educator</option>
+                    <option value="coach">Coach / Consultant</option>
+                    <option value="agency">Agency / Founder</option>
+                  </select>
+                </label>
+                <label>Followers
+                  <input type="number" name="followers" placeholder="25000" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Niche
+                  <input type="text" name="niche" placeholder="B2B SaaS, Sales, Fitness..." />
+                </label>
+                <label>Link to Podcast / Personal Page (optional)
+                  <input type="text" name="link_to_handle" placeholder="@other_account_handle" />
+                </label>
+              </div>
+              <label>Bio
+                <textarea name="bio" rows="2" placeholder="Paste their IG bio..."></textarea>
+              </label>
+              <label>Recent Content / Specific Gap You Noticed
+                <textarea name="recent_content_notes" rows="3" placeholder="e.g., Great interview clips, but first 3s have a slow intro and no visual hook."></textarea>
+              </label>
+              <div class="form-row">
+                <label>Starting Stage
+                  <select name="status">
+                    <option value="warmup">Warm-up Queue (Recommended)</option>
+                    <option value="new">New / Needs Draft</option>
+                    <option value="ready">Ready to Send</option>
+                  </select>
+                </label>
+                <div class="btn-align">
+                  <button type="submit" class="btn primary">Save Lead</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Paste Google Results + IG ZIP -->
+          <div class="stack-gap">
+            <div class="panel">
+              <h2>Paste Google Search Results</h2>
+              <p class="muted small">
+                Run a Google search like <code>site:instagram.com "podcast" "link in bio"</code>, select all (<code>Cmd+A</code>), copy, and paste below. Already-contacted handles are skipped automatically.
+              </p>
+              <form id="googlePasteForm" class="form-stack">
+                <div class="form-row">
+                  <label>Niche Tag
+                    <input type="text" name="niche" placeholder="Business Podcast" />
+                  </label>
+                  <label>Account Type
+                    <select name="account_type">
+                      <option value="podcast">Podcast</option>
+                      <option value="personal_brand">Personal Brand</option>
+                      <option value="coach">Coach</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Pasted Google Results
+                  <textarea name="text" rows="5" required placeholder="Paste copied Google search page text or URLs here..."></textarea>
+                </label>
+                <button type="submit" class="btn primary">Extract &amp; Deduplicate Handles</button>
+              </form>
+              <div id="googlePasteResult" class="notice hidden"></div>
+            </div>
+
+            <div class="panel">
+              <h2>Sync Instagram Messages ZIP</h2>
+              <p class="muted small">Upload your official Instagram JSON export ZIP anytime to refresh past contacts and reply stats.</p>
+              <form id="zipImportForm" class="form-inline">
+                <input type="file" name="file" accept=".zip" required />
+                <button type="submit" class="btn secondary">Import ZIP</button>
+              </form>
+              <div id="zipImportResult" class="notice hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <h1>Outreach Analytics</h1>
+        <div class="funnel-grid" id="funnelGrid"></div>
+        <div class="panel mt-20">
+          <h2>Monthly Reply Rate Trend</h2>
+          <p class="muted small">Track whether your new personalized, link-free DMs lift reply rate back above 10%.</p>
+          <div id="monthlyChart" class="monthly-list"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <h1>Settings &amp; AI Provider</h1>
+        <div class="two-col">
+          <form id="settingsForm" class="panel form-stack">
+            <h2>AI Drafting Engine</h2>
+            <p class="muted small">Claude is set as the default. You can switch to Gemini or OpenAI anytime.</p>
+
+            <label>Active AI Provider
+              <select name="ai_provider" id="aiProviderSelect">
+                <option value="claude">Claude (Anthropic) — Default</option>
+                <option value="gemini">Gemini (Google)</option>
+                <option value="openai">OpenAI (GPT)</option>
+              </select>
+            </label>
+
+            <div class="provider-box" data-provider="claude">
+              <div class="form-row">
+                <label>Claude API Key
+                  <input type="password" name="claude_api_key" placeholder="sk-ant-..." />
+                </label>
+                <label>Claude Model
+                  <input type="text" name="claude_model" placeholder="claude-sonnet-4-20250514" />
+                </label>
+              </div>
+            </div>
+
+            <div class="provider-box" data-provider="gemini">
+              <div class="form-row">
+                <label>Gemini API Key
+                  <input type="password" name="gemini_api_key" placeholder="AIza..." />
+                </label>
+                <label>Gemini Model
+                  <input type="text" name="gemini_model" placeholder="gemini-3.6-flash" />
+                </label>
+              </div>
+            </div>
+
+            <div class="provider-box" data-provider="openai">
+              <div class="form-row">
+                <label>OpenAI API Key
+                  <input type="password" name="openai_api_key" placeholder="sk-..." />
+                </label>
+                <label>OpenAI Model
+                  <input type="text" name="openai_model" placeholder="gpt-4o-mini" />
+                </label>
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <h2>Your Outreach Profile</h2>
+            <div class="form-row">
+              <label>Your Name (used in DMs)
+                <input type="text" name="sender_name" />
+              </label>
+              <label>Daily DM Target
+                <input type="number" name="daily_dm_limit" />
+              </label>
+            </div>
+            <label>Your Core Offer (fed into AI prompts)
+              <textarea name="core_offer" rows="3"></textarea>
+            </label>
+            <label>Portfolio Link (only sent AFTER they reply!)
+              <input type="text" name="portfolio_url" />
+            </label>
+            <label>Your IG Display Name (for matching exports)
+              <input type="text" name="ig_display_name" />
+            </label>
+
+            <button type="submit" class="btn primary">Save Settings</button>
+          </form>
+
+          <div class="panel">
+            <h2>Install the Chrome Extension</h2>
+            <ol class="steps-list">
+              <li>Open <code>chrome://extensions</code> in Google Chrome.</li>
+              <li>Turn on <strong>Developer mode</strong> (top right toggle).</li>
+              <li>Click <strong>Load unpacked</strong>.</li>
+              <li>Select the <code>extension</code> folder inside your <code>outreach-os</code> project directory.</li>
+              <li>Pin the <strong>Outreach OS</strong> icon in Chrome's toolbar.</li>
+            </ol>
+            <p class="muted small">
+              Whenever you browse an Instagram profile, suggested accounts, or commenters, click the extension to see if you've already messaged them (or their linked podcast/personal page) and save them straight to your Warm-up Queue.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TEAM PASSCODE LOCK MODAL -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h2>Team Login</h2>
+      </div>
+      <form id="authForm" class="form-stack">
+        <p class="muted small">Enter the Team Passcode to unlock your shared Outreach OS database.</p>
+        <label>Your Name (for lead tracking)
+          <input type="text" id="authOperator" placeholder="e.g. Danny or Sarah" required />
+        </label>
+        <label>Team Passcode
+          <input type="password" id="authPasscode" placeholder="Enter passcode" required />
+        </label>
+        <div id="authError" class="small" style="color:var(--red);display:none;"></div>
+        <button type="submit" class="btn primary">Unlock Outreach OS</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEAD DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="leadModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">@handle</h2>
+        <button class="icon-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

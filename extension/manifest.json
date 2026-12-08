@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Outreach OS — IG Lead Saver",
+  "version": "1.2.0",
+  "description": "Auto-detects leads while you scroll Instagram, connects to your shared Cloud or Local Outreach OS, drafts DMs, and coaches voice notes.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+    "https://*/*",
+    "https://www.instagram.com/*",
+    "https://instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Outreach OS"
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Outreach OS</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: #0c0d11;
+      color: #f3f4f8;
+      font-size: 13px;
+    }
+    h1 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .top-links { display: flex; align-items: center; gap: 8px; }
+    a { color: #a78bfa; text-decoration: none; font-size: 12px; }
+    .gear-btn {
+      background: #1b1e28; border: 1px solid #262a38; color: #f3f4f8;
+      border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer; width: auto;
+    }
+    .conn-box {
+      background: #14161d; border: 1px solid #2a2f40; border-radius: 9px;
+      padding: 10px; margin-bottom: 10px;
+    }
+    .banner {
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; font-size: 12px; line-height: 1.4;
+    }
+    .banner.ok { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.4); color: #86efac; }
+    .banner.warn { background: rgba(245,165,36,0.16); border: 1px solid rgba(245,165,36,0.45); color: #fcd34d; }
+    .banner.err { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; }
+    label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; color: #989eb3; font-size: 11.5px; }
+    input, select, textarea {
+      background: #14161d; color: #f3f4f8; border: 1px solid #262a38;
+      border-radius: 7px; padding: 7px 9px; font-size: 12.5px; font-family: inherit;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      width: 100%; padding: 9px; border-radius: 8px; border: none;
+      background: #7c5cff; color: #fff; font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    button.secondary { background: #1b1e28; border: 1px solid #262a38; margin-top: 8px; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .batch-list {
+      max-height: 160px; overflow-y: auto; border: 1px solid #262a38;
+      border-radius: 8px; padding: 6px; margin: 8px 0; background: #14161d;
+    }
+    .batch-item { display: flex; align-items: center; gap: 6px; padding: 3px 2px; font-size: 12px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>Outreach OS</span>
+    <div class="top-links">
+      <button type="button" class="gear-btn" id="toggleConnBtn">Server ⚙</button>
+      <a id="openAppLink" href="http://localhost:3000" target="_blank">Open App ↗</a>
+    </div>
+  </h1>
+
+  <div id="connBox" class="conn-box hidden">
+    <label>Cloud or Local Server URL
+      <input id="cfgUrl" placeholder="https://your-app.onrender.com" />
+    </label>
+    <div class="row">
+      <label>Team Passcode
+        <input id="cfgPasscode" type="password" placeholder="Passcode" />
+      </label>
+      <label>Your Name
+        <input id="cfgOperator" placeholder="e.g. Danny" />
+      </label>
+    </div>
+    <button type="button" id="saveConnBtn">Test &amp; Save Connection</button>
+  </div>
+
+  <div id="statusBanner" class="banner ok">Checking current tab...</div>
+
+  <form id="saveForm">
+    <div class="row">
+      <label>Handle
+        <input id="handle" required placeholder="handle" />
+      </label>
+      <label>Followers
+        <input id="followers" type="number" placeholder="e.g. 24000" />
+      </label>
+    </div>
+    <label>Display Name
+      <input id="display_name" placeholder="Name" />
+    </label>
+    <div class="row">
+      <label>Type
+        <select id="account_type">
+          <option value="podcast">Podcast</option>
+          <option value="personal_brand">Personal Brand</option>
+          <option value="coach">Coach</option>
+          <option value="agency">Agency</option>
+        </select>
+      </label>
+      <label>Niche
+        <input id="niche" placeholder="Podcast, Fitness..." />
+      </label>
+    </div>
+    <label>Link to Host / Podcast Handle (optional)
+      <input id="link_to_handle" placeholder="@linked_page" />
+    </label>
+    <label>Bio
+      <textarea id="bio" rows="2"></textarea>
+    </label>
+    <label>Specific Content Gap / Note
+      <textarea id="recent_content_notes" rows="2" placeholder="e.g., Slow 3s intro on Reels, great podcast audio"></textarea>
+    </label>
+    <button type="submit" id="saveBtn">Save to Warm-up Queue</button>
+  </form>
+
+  <button type="button" class="secondary" id="scanBtn">Scan Visible Accounts (Suggested / Commenters)</button>
+  <div id="batchBox" class="hidden">
+    <div id="batchList" class="batch-list"></div>
+    <button type="button" id="batchSaveBtn">Save Selected Accounts</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
