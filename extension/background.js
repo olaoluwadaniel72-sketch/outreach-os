@@ -1,4 +1,4 @@
-const DEFAULT_API = 'http://localhost:3000';
+const DEFAULT_API = 'https://outreach-os-7a0d.onrender.com';
 
 async function getConfig() {
   const cfg = await chrome.storage.local.get(['apiUrl', 'passcode', 'operatorName']);
